@@ -10,8 +10,9 @@ import QtQuick.Layouts 1.12
 Dialog {
     id: dialog
     property var app
-    // The message, as a {ts, outgoing, sender, text, senderName, myReaction}
-    // object; myReaction is our own reaction to it ("" = none).
+    // The message, as a {ts, outgoing, sender, text, senderName, myReaction,
+    // attachments} object; myReaction is our own reaction to it ("" = none),
+    // attachments its files as [{path, type}].
     property var message: ({})
 
     // Offered as quick reactions, like Signal's own apps.
@@ -19,6 +20,7 @@ Dialog {
 
     signal replyRequested(var message)
     signal editRequested(var message)
+    signal forwardRequested(var message)
 
     // Signal only honours "delete for everyone" and edits for recent
     // messages.
@@ -73,6 +75,16 @@ Dialog {
             text: qsTr("Reply")
             onClicked: {
                 dialog.replyRequested(dialog.message)
+                dialog.close()
+            }
+        }
+
+        Button {
+            Layout.fillWidth: true
+            visible: (dialog.message.attachments || []).length > 0
+            text: qsTr("Forward")
+            onClicked: {
+                dialog.forwardRequested(dialog.message)
                 dialog.close()
             }
         }

@@ -128,6 +128,23 @@ void SignalClient::sendMessage(const QString &text, const QStringList &attachmen
     command(request);
 }
 
+void SignalClient::forward(const QString &thread, const QString &text,
+                           const QVariantList &attachments)
+{
+    QJsonArray paths;
+    for (const QVariant &attachment : attachments)
+        paths.append(attachment.toMap().value(QStringLiteral("path")).toString());
+    const bool voice = attachments.size() == 1
+            && attachments.first().toMap().value(QStringLiteral("type")).toString()
+                    == QLatin1String("audio/aac");
+    qDebug() << "SignalClient: forwarding, attachments" << paths.size() << "voice" << voice;
+    command({{QStringLiteral("cmd"), QStringLiteral("send")},
+             {QStringLiteral("thread"), thread},
+             {QStringLiteral("text"), text},
+             {QStringLiteral("attachments"), paths},
+             {QStringLiteral("voice"), voice}});
+}
+
 void SignalClient::deleteMessage(qint64 ts, bool everyone)
 {
     command({{QStringLiteral("cmd"), QStringLiteral("deleteMessage")},

@@ -3,12 +3,13 @@ import QtQuick.Controls 2.12
 import QtQuick.Layouts 1.12
 
 // Under a full-screen image or video: react to its message with an emoji,
-// or reply to it (back in the chat, with the message quoted).
+// reply to it (back in the chat, with the message quoted) or forward it.
 Rectangle {
     id: bar
     property var app
     // The message the image or video belongs to, as MessageActionsDialog
-    // gets it: {ts, outgoing, sender, text, senderName, myReaction}.
+    // gets it: {ts, outgoing, sender, text, senderName, myReaction,
+    // attachments}.
     property var message: null
 
     readonly property var quickReactions: ["👍", "❤️", "😂", "😮", "😢", "🙏"]
@@ -53,6 +54,14 @@ Rectangle {
             font.pixelSize: bar.app.fontSecondary * 1.1
             palette.buttonText: "#ffffff"
             onClicked: bar.app.replyInChat(bar.message)
+        }
+
+        ToolButton {
+            text: "↪"
+            font.pixelSize: bar.app.fontTitle * 1.1
+            palette.buttonText: "#ffffff"
+            Accessible.name: qsTr("Forward")
+            onClicked: bar.app.forwardMessage(bar.message)
         }
     }
 }

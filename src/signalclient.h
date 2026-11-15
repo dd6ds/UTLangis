@@ -65,6 +65,11 @@ public:
     // an empty map.
     Q_INVOKABLE void sendMessage(const QString &text, const QStringList &attachmentUrls,
                                  const QVariantMap &quote);
+    // Sends a message's attachments ([{path, type}]) and text to `thread`; a
+    // single AAC file goes out as a voice message, as voice messages are
+    // stored that way.
+    Q_INVOKABLE void forward(const QString &thread, const QString &text,
+                             const QVariantList &attachments);
     // Sends a recording from VoiceNotes as a voice message.
     Q_INVOKABLE void sendVoiceNote(const QString &url);
     // Reads a contact picked in the Contacts app (vCard file URL from the

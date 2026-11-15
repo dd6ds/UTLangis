@@ -209,7 +209,8 @@ Page {
                             info: ({ ts: ts, outgoing: outgoing, sender: sender, text: text,
                                      senderName: senderName.length ? senderName
                                                                    : Signal.currentTitle,
-                                     myReaction: reactions.me || "" })
+                                     myReaction: reactions.me || "",
+                                     attachments: attachments })
                             onActionsRequested: actionsDialog.openFor(info)
                         }
                     }
@@ -411,6 +412,7 @@ Page {
         app: page.app
         onReplyRequested: page.startReply(message)
         onEditRequested: page.startEdit(message)
+        onForwardRequested: page.app.forwardMessage(message)
     }
 
     ImportPicker {

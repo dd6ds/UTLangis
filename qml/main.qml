@@ -179,6 +179,11 @@ ApplicationWindow {
         chat.startReply(message)
     }
 
+    // Lets the user pick a chat to forward `message`'s files to.
+    function forwardMessage(message) {
+        forwardDialog.openFor(message)
+    }
+
     // Crop page for the photo at `url`; `accept` gets the result's URL.
     function openCropper(url, accept) {
         stack.push(Qt.resolvedUrl("CropPage.qml"),
@@ -273,6 +278,11 @@ ApplicationWindow {
 
     NumberChoiceDialog {
         id: numberChoice
+        app: rootWindow
+    }
+
+    ForwardDialog {
+        id: forwardDialog
         app: rootWindow
     }
 

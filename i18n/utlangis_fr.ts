@@ -270,7 +270,7 @@
         <translation>Son réactivé</translation>
     </message>
     <message>
-        <location line="+155" />
+        <location line="+156" />
         <source>Edit message</source>
         <translation>Modifier le message</translation>
     </message>
@@ -406,6 +406,25 @@
         <location filename="../qml/ExportPicker.qml" line="+56" />
         <source>Open or save with</source>
         <translation>Ouvrir ou enregistrer avec</translation>
+    </message>
+</context>
+<context>
+    <name>ForwardDialog</name>
+    <message>
+        <location filename="../qml/ForwardDialog.qml" line="+24" />
+        <source>Forward to</source>
+        <translation>Transférer à</translation>
+    </message>
+    <message>
+        <location line="+22" />
+        <location line="+8" />
+        <source>Unknown contact</source>
+        <translation>Contact inconnu</translation>
+    </message>
+    <message>
+        <location line="-1" />
+        <source>Forwarding to %1 …</source>
+        <translation>Transfert à %1 …</translation>
     </message>
 </context>
 <context>
@@ -559,7 +578,7 @@
 <context>
     <name>MediaActionBar</name>
     <message>
-        <location filename="../qml/MediaActionBar.qml" line="+41" />
+        <location filename="../qml/MediaActionBar.qml" line="+42" />
         <source>React with %1</source>
         <translation>Réagir avec %1</translation>
     </message>
@@ -567,6 +586,11 @@
         <location line="+11" />
         <source>Reply</source>
         <translation>Répondre</translation>
+    </message>
+    <message>
+        <location line="+10" />
+        <source>Forward</source>
+        <translation>Transférer</translation>
     </message>
 </context>
 <context>
@@ -590,7 +614,7 @@
 <context>
     <name>MessageActionsDialog</name>
     <message>
-        <location filename="../qml/MessageActionsDialog.qml" line="+65" />
+        <location filename="../qml/MessageActionsDialog.qml" line="+67" />
         <source>React with %1</source>
         <translation>Réagir avec %1</translation>
     </message>
@@ -598,6 +622,11 @@
         <location line="+8" />
         <source>Reply</source>
         <translation>Répondre</translation>
+    </message>
+    <message>
+        <location line="+10" />
+        <source>Forward</source>
+        <translation>Transférer</translation>
     </message>
     <message>
         <location line="+10" />
@@ -679,7 +708,7 @@
 <context>
     <name>Notifier</name>
     <message>
-        <location filename="../src/notifier.cpp" line="+154" />
+        <location filename="../src/notifier.cpp" line="+183" />
         <source>Attachment</source>
         <translation>Pièce jointe</translation>
     </message>
@@ -950,7 +979,7 @@
 <context>
     <name>SignalClient</name>
     <message>
-        <location filename="../src/signalclient.cpp" line="+335" />
+        <location filename="../src/signalclient.cpp" line="+352" />
         <source>📞 Incoming video call</source>
         <translation>📞 Appel vidéo entrant</translation>
     </message>
@@ -1071,7 +1100,7 @@
         <translation>Ce contact n'a pas de numéro de téléphone.</translation>
     </message>
     <message>
-        <location line="+62" />
+        <location line="+67" />
         <source>Signal asks for a captcha. Please solve it again.</source>
         <translation>Signal demande un captcha. Veuillez le résoudre à nouveau.</translation>
     </message>
@@ -1101,7 +1130,7 @@
         <translation>Ce code QR n’est pas un code Signal pour relier un appareil.</translation>
     </message>
     <message>
-        <location line="+12" />
+        <location line="+17" />
         <source>Profile name saved</source>
         <translation>Nom de profil enregistré</translation>
     </message>

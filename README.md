@@ -45,6 +45,9 @@ Names and numbers in the screenshots are placeholders.
 - Crop and turn a photo before sending it (✂ above the input field)
 - Videos play in the app (tap the tile); other files open or save with
   another app (⤓)
+- Forward images, videos and audio files to another chat (press and hold →
+  Forward, or ↪ under a full-screen image or video); voice messages stay
+  voice messages
 - Web addresses in messages are links that open in the browser
 - Emoji panel in the chat (😊), with recently used emoji
 - Voice messages: record (🎤) with a level meter, listen to them before
