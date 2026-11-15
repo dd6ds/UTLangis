@@ -8,16 +8,30 @@ Android and iOS do — no other phone and no pairing needed. Alternatively it
 can be **linked** to the account of another phone by QR code, like Signal
 Desktop.
 
+**Install it from the OpenStore:** [open-store.io/app/utlangis](https://open-store.io/app/utlangis/)
+
 The Signal protocol work is done by [presage](https://github.com/whisperfish/presage)
 (Rust, on top of Signal's own `libsignal`); calls run on Signal's own call
 library [RingRTC](https://github.com/signalapp/ringrtc) (WebRTC). The user
 interface is Qt 5.12 / QML, like the other ubTouch apps.
 
-| Chats | New chat | Settings |
+| Chats | Chat | Press and hold a message |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/chats.png" alt="UT Langis conversation list" width="250"> | <img src="docs/screenshots/new-chat.png" alt="UT Langis new chat dialog with contact picker and number field" width="250"> | <img src="docs/screenshots/settings.png" alt="UT Langis settings with notifications and appearance" width="250"> |
+| <img src="docs/screenshots/chats.png" alt="UT Langis conversation list with avatars and unread counts" width="250"> | <img src="docs/screenshots/chat.png" alt="UT Langis chat with a photo, a reply, a voice message, reactions and a call" width="250"> | <img src="docs/screenshots/message-actions.png" alt="UT Langis message menu with reactions, reply, forward and delete" width="250"> |
 
-Names and numbers in the screenshots are placeholders.
+| Forward | Photo full screen | Call |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/forward.png" alt="UT Langis forwarding a photo to another chat" width="250"> | <img src="docs/screenshots/image-viewer.png" alt="UT Langis photo full screen with reactions, reply and forward" width="250"> | <img src="docs/screenshots/call.png" alt="UT Langis during a call" width="250"> |
+
+| Incoming call | New chat | Settings |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/incoming-call.png" alt="UT Langis incoming video call with answer and decline" width="250"> | <img src="docs/screenshots/new-chat.png" alt="UT Langis new chat dialog with contact picker and number field" width="250"> | <img src="docs/screenshots/settings.png" alt="UT Langis settings with sound, microphone gain, language and appearance" width="250"> |
+
+| Linked devices |
+| :---: |
+| <img src="docs/screenshots/linked-devices.png" alt="UT Langis list of linked devices such as Signal Desktop" width="250"> |
+
+Names, numbers, messages and pictures in the screenshots are invented.
 
 ## Features
 
@@ -83,7 +97,11 @@ Not (yet) included: group calls, stories, registration lock PIN.
 
 ## Installation
 
-Ready-built packages are on the
+The easiest way is the **OpenStore** app on the phone: search for *UT Langis*
+or open [open-store.io/app/utlangis](https://open-store.io/app/utlangis/).
+Updates then come through the OpenStore too.
+
+Ready-built packages are also on the
 [Releases page](https://github.com/dd6ds/UTLangis/releases):
 `utlangis_<version>_arm64.click`, for 64-bit ARM phones with Ubuntu Touch
 20.04 or later. A newer version installs over an older one; the account
