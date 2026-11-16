@@ -6,7 +6,7 @@
       <stop offset="1" stop-color="#1e4fbf"/>
     </linearGradient>
   </defs>
-  <rect width="256" height="256" rx="56" fill="url(#background)"/>
+  <rect width="256" height="256" fill="url(#background)"/>
   <!-- Speech bubble with its tail at the lower left -->
   <ellipse cx="128" cy="122" rx="82" ry="70" fill="#ffffff"/>
   <polygon points="78,165 65,204 110,180" fill="#ffffff"/>
