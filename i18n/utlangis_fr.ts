@@ -225,7 +225,7 @@
 <context>
     <name>ChatPage</name>
     <message>
-        <location filename="../qml/ChatPage.qml" line="+45" />
+        <location filename="../qml/ChatPage.qml" line="+67" />
         <source>Unknown contact</source>
         <translation>Contact inconnu</translation>
     </message>
@@ -270,7 +270,7 @@
         <translation>Son réactivé</translation>
     </message>
     <message>
-        <location line="+156" />
+        <location line="+164" />
         <source>Edit message</source>
         <translation>Modifier le message</translation>
     </message>
@@ -305,7 +305,12 @@
         <translation>Clavier</translation>
     </message>
     <message>
-        <location line="+0" />
+        <location line="-307" />
+        <source>This message is older than the messages shown in the chat.</source>
+        <translation>Ce message est plus ancien que les messages affichés dans la conversation.</translation>
+    </message>
+    <message>
+        <location line="+307" />
         <source>Emoji</source>
         <translation>Emoji</translation>
     </message>
@@ -343,7 +348,12 @@
         <translation>Non connecté</translation>
     </message>
     <message>
-        <location line="+29" />
+        <location line="+5" />
+        <source>Search</source>
+        <translation>Rechercher</translation>
+    </message>
+    <message>
+        <location line="+30" />
         <source>No chats yet. Tap ✎ to start one.</source>
         <translation>Aucune conversation pour l’instant. Touchez ✎ pour en commencer une.</translation>
     </message>
@@ -904,6 +914,39 @@
     </message>
 </context>
 <context>
+    <name>SearchPage</name>
+    <message>
+        <location filename="../qml/SearchPage.qml" line="+19" />
+        <source>Search</source>
+        <translation>Rechercher</translation>
+    </message>
+    <message>
+        <location line="+54" />
+        <source>Search chats and messages</source>
+        <translation>Rechercher dans les conversations et les messages</translation>
+    </message>
+    <message>
+        <location line="+35" />
+        <source>Messages</source>
+        <translation>Messages</translation>
+    </message>
+    <message>
+        <location line="+34" />
+        <source>Unknown contact</source>
+        <translation>Contact inconnu</translation>
+    </message>
+    <message>
+        <location line="+14" />
+        <source>You: </source>
+        <translation>Vous : </translation>
+    </message>
+    <message>
+        <location line="+22" />
+        <source>No messages found.</source>
+        <translation>Aucun message trouvé.</translation>
+    </message>
+</context>
+<context>
     <name>SettingsPage</name>
     <message>
         <location filename="../qml/SettingsPage.qml" line="+16" />
@@ -979,7 +1022,7 @@
 <context>
     <name>SignalClient</name>
     <message>
-        <location filename="../src/signalclient.cpp" line="+352" />
+        <location filename="../src/signalclient.cpp" line="+361" />
         <source>📞 Incoming video call</source>
         <translation>📞 Appel vidéo entrant</translation>
     </message>
@@ -1095,7 +1138,7 @@
         <translation>Hier</translation>
     </message>
     <message>
-        <location line="+42" />
+        <location line="+47" />
         <source>This contact has no phone number.</source>
         <translation>Ce contact n'a pas de numéro de téléphone.</translation>
     </message>

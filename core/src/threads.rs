@@ -74,6 +74,15 @@ impl ThreadIndex {
         self.threads.get(key).is_some_and(|t| t.merged_into.is_none())
     }
 
+    /// Key and title of every listed chat.
+    pub fn listed(&self) -> Vec<(String, String)> {
+        self.threads
+            .iter()
+            .filter(|(_, t)| t.merged_into.is_none())
+            .map(|(key, t)| (key.clone(), t.title.clone()))
+            .collect()
+    }
+
     pub fn title(&self, key: &str) -> Option<&str> {
         self.threads.get(key).map(|t| t.title.as_str()).filter(|t| !t.is_empty())
     }

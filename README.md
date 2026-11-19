@@ -59,6 +59,8 @@ Names, numbers, messages and pictures in the screenshots are invented.
 - Crop and turn a photo before sending it (✂ above the input field)
 - Videos play in the app (tap the tile); other files open or save with
   another app (⤓)
+- Search (🔍 in the chat list): chats by name and the messages of all chats
+  by their text; a found message opens in its chat
 - Forward images, videos and audio files to another chat (press and hold →
   Forward, or ↪ under a full-screen image or video); voice messages stay
   voice messages

@@ -19,6 +19,7 @@ use crate::history;
 use crate::merge;
 use crate::messaging;
 use crate::outgoing;
+use crate::search;
 use crate::threads::{parse_thread_key, thread_key};
 use crate::titles::{self, SignalManager};
 use crate::worker::{threads_event, Shared};
@@ -47,6 +48,10 @@ pub enum Command {
     Threads,
     History {
         thread: String,
+    },
+    /// Messages of all chats containing `query`.
+    Search {
+        query: String,
     },
     Send {
         thread: String,
@@ -171,6 +176,7 @@ pub async fn run(manager: &mut SignalManager, shared: &Shared, command: Command)
     match command {
         Command::SetProfile { name } => set_profile(manager, shared, name).await,
         Command::History { thread } => history::history(manager, shared, &thread).await,
+        Command::Search { query } => search::search(manager, shared, &query).await,
         Command::Send { thread, text, attachments, voice, quote } => {
             messaging::send(manager, shared, &thread, text, &attachments, voice, quote).await
         }

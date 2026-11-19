@@ -52,6 +52,7 @@ mod outgoing;
 mod qr;
 mod receipts;
 mod receiver;
+mod search;
 mod threads;
 mod titles;
 mod worker;

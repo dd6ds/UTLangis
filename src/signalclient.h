@@ -61,6 +61,9 @@ public:
     Q_INVOKABLE void setProfileName(const QString &name);
     Q_INVOKABLE void openThread(const QString &thread);
     Q_INVOKABLE void closeThread();
+    // Looks for `query` in the messages of all chats; answered by
+    // searchResults.
+    Q_INVOKABLE void search(const QString &query);
     // quote: {ts, author, text, name} of the message this one replies to, or
     // an empty map.
     Q_INVOKABLE void sendMessage(const QString &text, const QStringList &attachmentUrls,
@@ -130,6 +133,9 @@ signals:
     void errorOccurred(const QString &action, const QString &kind, const QString &message);
     void chatStarted(const QString &thread);
     void profileSet();
+    // Messages containing `query`, newest first: [{thread, title, ts, text,
+    // outgoing}].
+    void searchResults(const QString &query, const QVariantList &results);
 
 private:
     Q_INVOKABLE void onEvent(const QByteArray &json);

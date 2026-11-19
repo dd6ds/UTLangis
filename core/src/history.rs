@@ -86,7 +86,7 @@ fn reactions_by_message(
 }
 
 /// The current text of each changed message: that of its latest edit.
-fn edits_by_message(contents: &[Content]) -> HashMap<u64, String> {
+pub fn edits_by_message(contents: &[Content]) -> HashMap<u64, String> {
     let mut latest: HashMap<u64, convert::EditView> = HashMap::new();
     for edit in contents.iter().filter_map(convert::edit) {
         let newer = latest.get(&edit.target).map_or(true, |known| edit.ts >= known.ts);

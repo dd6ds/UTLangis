@@ -24,6 +24,12 @@ Page {
             Accessible.name: Signal.state === "online" ? qsTr("Connected") : qsTr("Not connected")
         }
         ToolButton {
+            text: "🔍"
+            font.pixelSize: page.app.fontTitle
+            Accessible.name: qsTr("Search")
+            onClicked: page.app.openSearch()
+        }
+        ToolButton {
             text: "⚙"
             font.pixelSize: page.app.fontTitle
             Accessible.name: qsTr("Settings")

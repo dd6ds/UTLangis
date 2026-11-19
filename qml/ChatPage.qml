@@ -21,6 +21,28 @@ Page {
     property var editing: null
     // The emoji panel is shown instead of the keyboard.
     property bool emojiOpen: false
+    // Time stamp of a message to show instead of the newest ones (opened
+    // from the search; 0 = none), and of the message that blinks.
+    property real jumpTs: 0
+    property real highlightTs: 0
+
+    // The message from the search once the history is there, else the
+    // newest messages.
+    function showMessages() {
+        if (jumpTs === 0 || messageList.count === 0)
+            return messageList.positionViewAtEnd()
+        for (var i = messageList.count - 1; i >= 0; --i) {
+            if (Signal.messages.tsAt(i) === jumpTs) {
+                messageList.positionViewAtIndex(i, ListView.Center)
+                highlightTs = jumpTs
+                jumpTs = 0
+                return
+            }
+        }
+        jumpTs = 0
+        messageList.positionViewAtEnd()
+        app.showNote(qsTr("This message is older than the messages shown in the chat."))
+    }
 
     function insertEmoji(emoji) {
         Qt.inputMethod.commit()
@@ -193,6 +215,14 @@ Page {
                     width: messageList.width
                     sourceComponent: call !== "" ? callComponent : bubbleComponent
 
+                    // Blinks the message the search led to.
+                    SequentialAnimation on opacity {
+                        running: ts === page.highlightTs
+                        loops: 3
+                        NumberAnimation { to: 0.3; duration: 250 }
+                        NumberAnimation { to: 1; duration: 250 }
+                    }
+
                     Component {
                         id: callComponent
                         CallRow {
@@ -218,7 +248,7 @@ Page {
             }
             // After the delegates are laid out, so variable bubble heights
             // (quotes, photos) do not leave the newest message half hidden.
-            onCountChanged: Qt.callLater(positionViewAtEnd)
+            onCountChanged: Qt.callLater(page.showMessages)
             // The list gets shorter when the keyboard opens; keep the newest
             // messages in view.
             onHeightChanged: positionViewAtEnd()
@@ -407,6 +437,12 @@ Page {
     MergeChatDialog {
         id: mergeDialog
         app: page.app
+    }
+
+    Timer {
+        running: page.highlightTs !== 0
+        interval: 2000
+        onTriggered: page.highlightTs = 0
     }
 
     MessageActionsDialog {

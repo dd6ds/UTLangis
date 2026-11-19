@@ -140,9 +140,14 @@ ApplicationWindow {
         stack.push(Qt.resolvedUrl(page), { app: rootWindow, objectName: page })
     }
 
-    function openChat(thread) {
+    // `ts`: a message to show (from the search) instead of the newest ones.
+    function openChat(thread, ts) {
         Signal.openThread(thread)
-        stack.push(Qt.resolvedUrl("ChatPage.qml"), { app: rootWindow })
+        stack.push(Qt.resolvedUrl("ChatPage.qml"), { app: rootWindow, jumpTs: ts || 0 })
+    }
+
+    function openSearch() {
+        stack.push(Qt.resolvedUrl("SearchPage.qml"), { app: rootWindow })
     }
 
     // Lets the user pick a contact in the Contacts app (ContactImportPicker);

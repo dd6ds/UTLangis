@@ -111,6 +111,12 @@ void SignalClient::closeThread()
     emit currentThreadChanged();
 }
 
+void SignalClient::search(const QString &query)
+{
+    command({{QStringLiteral("cmd"), QStringLiteral("search")},
+             {QStringLiteral("query"), query}});
+}
+
 void SignalClient::sendMessage(const QString &text, const QStringList &attachmentUrls,
                                const QVariantMap &quote)
 {
@@ -338,6 +344,9 @@ void SignalClient::onEvent(const QByteArray &json)
     } else if (name == QLatin1String("deviceLinked")) {
         setBusy(false);
         emit deviceLinked();
+    } else if (name == QLatin1String("searchResults")) {
+        emit searchResults(event.value(QStringLiteral("query")).toString(),
+                           event.value(QStringLiteral("results")).toArray().toVariantList());
     } else if (name == QLatin1String("devices")) {
         m_devices = event.value(QStringLiteral("devices")).toArray().toVariantList();
         emit devicesChanged();
