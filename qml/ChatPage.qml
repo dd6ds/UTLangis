@@ -384,6 +384,8 @@ Page {
 
         VoiceRecorderBar {
             Layout.fillWidth: true
+            // A nested layout fills by default; the message list gets the room.
+            Layout.fillHeight: false
             app: page.app
             chat: page
         }
