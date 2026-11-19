@@ -718,7 +718,7 @@
 <context>
     <name>Notifier</name>
     <message>
-        <location filename="../src/notifier.cpp" line="+183" />
+        <location filename="../src/notifier.cpp" line="+164" />
         <source>Attachment</source>
         <translation>Adjunto</translation>
     </message>
@@ -994,22 +994,17 @@
         <translation>Volumen de los mensajes de voz</translation>
     </message>
     <message>
-        <location line="+8" />
-        <source>Notification sound</source>
-        <translation>Sonido de notificación</translation>
-    </message>
-    <message>
         <location line="+13" />
-        <source>Phone default</source>
-        <translation>Predeterminado del teléfono</translation>
-    </message>
-    <message>
-        <location line="+1" />
-        <source>No sound</source>
-        <translation>Sin sonido</translation>
+        <source>Notification sound (the phone's, silent in silent mode)</source>
+        <translation>Sonido de notificación (el del teléfono, sin sonido en modo silencio)</translation>
     </message>
     <message>
         <location line="+17" />
+        <source>Sound also while UT Langis is open (plays in silent mode too)</source>
+        <translation>Sonido también con UT Langis abierto (suena también en modo silencio)</translation>
+    </message>
+    <message>
+        <location line="+14" />
         <source>Send read receipts</source>
         <translation>Enviar confirmaciones de lectura</translation>
     </message>

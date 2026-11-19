@@ -110,32 +110,37 @@ Page {
                 onValueRequested: Voice.playbackGainDb = value
             }
 
-            AppLabel {
-                text: qsTr("Notification sound")
-                font.bold: true
-                font.pixelSize: page.app.fontSecondary
-                enabled: Notifications.enabled
-            }
-
-            // The phone's default sound, silence, or one of the phone's
-            // notification sounds (played once when picked).
-            ComboBox {
-                id: soundBox
+            // The phone's message sound, chosen in the system settings; none
+            // in silent mode.
+            Switch {
+                id: soundSwitch
                 Layout.fillWidth: true
                 enabled: Notifications.enabled
-                textRole: "name"
-                model: [{ name: qsTr("Phone default"), path: "default" },
-                        { name: qsTr("No sound"), path: "" }].concat(Notifications.sounds)
-                currentIndex: {
-                    for (var i = 0; i < model.length; ++i) {
-                        if (model[i].path === Notifications.sound)
-                            return i
-                    }
-                    return 0
+                text: qsTr("Notification sound (the phone's, silent in silent mode)")
+                checked: Notifications.sound
+                onToggled: Notifications.sound = checked
+                contentItem: AppLabel {
+                    leftPadding: soundSwitch.indicator.width + soundSwitch.spacing
+                    text: soundSwitch.text
+                    wrapMode: Text.Wrap
+                    opacity: soundSwitch.enabled ? 1 : 0.5
                 }
-                onActivated: {
-                    Notifications.sound = model[index].path
-                    Notifications.preview(model[index].path)
+            }
+
+            // Lomiri drops notifications of the app in front, so the app plays
+            // the sound then - without knowing about silent mode.
+            Switch {
+                id: openSoundSwitch
+                Layout.fillWidth: true
+                enabled: Notifications.enabled && Notifications.sound
+                text: qsTr("Sound also while UT Langis is open (plays in silent mode too)")
+                checked: Notifications.soundWhenOpen
+                onToggled: Notifications.soundWhenOpen = checked
+                contentItem: AppLabel {
+                    leftPadding: openSoundSwitch.indicator.width + openSoundSwitch.spacing
+                    text: openSoundSwitch.text
+                    wrapMode: Text.Wrap
+                    opacity: openSoundSwitch.enabled ? 1 : 0.5
                 }
             }
 

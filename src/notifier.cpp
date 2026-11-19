@@ -6,15 +6,15 @@
 #include "notifier.h"
 
 #include <QCoreApplication>
+#include <QFileInfo>
+#include <QGuiApplication>
+#include <QUrl>
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDebug>
-#include <QDir>
-#include <QFileInfo>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QSettings>
-#include <QUrl>
 
 #include <gst/gst.h>
 
@@ -26,19 +26,12 @@ const QString kPostalInterface = QStringLiteral("com.lomiri.Postal");
 // Used when not started by lomiri-app-launch (desktop test runs).
 const QString kFallbackAppId = QStringLiteral("utlangis_utlangis");
 
-const QString kDefaultSound = QStringLiteral("default");
 const QString kEnabledKey = QStringLiteral("notifications/enabled");
 const QString kSoundKey = QStringLiteral("notifications/sound");
 const QString kMutedKey = QStringLiteral("notifications/muted");
+const QString kSoundWhenOpenKey = QStringLiteral("notifications/soundWhenOpen");
 
-// Notification sounds of Lomiri (Ubuntu Touch 20.04 and later) and of
-// older Ubuntu Touch releases.
-const char *const kSoundDirs[] = {
-    "/usr/share/sounds/lomiri/notifications",
-    "/usr/share/sounds/ubuntu/notifications",
-};
-
-// The message sound and silent mode chosen in the system settings.
+// The message sound chosen in the system settings.
 const char *const kSystemSoundSchema = "com.lomiri.touch.sound";
 const char *const kFallbackSound = "/usr/share/sounds/lomiri/notifications/Xylo.ogg";
 
@@ -48,12 +41,15 @@ const int kReleasePlayerMs = 10000;
 
 } // namespace
 
-Notifier::Notifier(QObject *parent) : QObject(parent), m_sounds(findSounds())
+Notifier::Notifier(QObject *parent) : QObject(parent)
 {
     gst_init(nullptr, nullptr);
     QSettings settings;
     m_enabled = settings.value(kEnabledKey, true).toBool();
-    m_sound = settings.value(kSoundKey, kDefaultSound).toString();
+    // "" = no sound; "true"/"false" or a sound file of earlier versions.
+    const QString sound = settings.value(kSoundKey, QStringLiteral("true")).toString();
+    m_sound = !sound.isEmpty() && sound != QLatin1String("false");
+    m_soundWhenOpen = settings.value(kSoundWhenOpenKey, true).toBool();
     m_muted = settings.value(kMutedKey).toStringList();
 
     m_releasePlayer.setSingleShot(true);
@@ -75,87 +71,24 @@ Notifier::~Notifier()
     }
 }
 
-QVariantList Notifier::findSounds()
-{
-    QVariantList sounds;
-    for (const char *dirName : kSoundDirs) {
-        const QFileInfoList files = QDir(QString::fromLatin1(dirName))
-                .entryInfoList({QStringLiteral("*.ogg"), QStringLiteral("*.wav")},
-                               QDir::Files, QDir::Name);
-        for (const QFileInfo &file : files) {
-            sounds.append(QVariantMap{{QStringLiteral("name"), file.completeBaseName()},
-                                      {QStringLiteral("path"), file.absoluteFilePath()}});
-        }
-        if (!sounds.isEmpty())
-            break;
-    }
-    return sounds;
-}
-
-// The system message sound, or nothing in silent mode.
+// The message sound chosen in the system settings.
 QString Notifier::systemSound()
 {
+    QString path;
     GSettingsSchemaSource *source = g_settings_schema_source_get_default();
     GSettingsSchema *schema = source
             ? g_settings_schema_source_lookup(source, kSystemSoundSchema, TRUE) : nullptr;
-    if (!schema)
-        return QString::fromLatin1(kFallbackSound);
-    g_settings_schema_unref(schema);
-    GSettings *settings = g_settings_new(kSystemSoundSchema);
-    QString path;
-    if (!g_settings_get_boolean(settings, "silent-mode")) {
+    if (schema) {
+        g_settings_schema_unref(schema);
+        GSettings *settings = g_settings_new(kSystemSoundSchema);
         gchar *file = g_settings_get_string(settings, "incoming-message-sound");
         path = QString::fromUtf8(file);
         g_free(file);
-        if (path.isEmpty() || !QFileInfo::exists(path))
-            path = QString::fromLatin1(kFallbackSound);
+        g_object_unref(settings);
     }
-    g_object_unref(settings);
+    if (path.isEmpty() || !QFileInfo::exists(path))
+        path = QString::fromLatin1(kFallbackSound);
     return path;
-}
-
-void Notifier::save() const
-{
-    QSettings settings;
-    settings.setValue(kEnabledKey, m_enabled);
-    settings.setValue(kSoundKey, m_sound);
-    settings.setValue(kMutedKey, m_muted);
-}
-
-void Notifier::setEnabled(bool enabled)
-{
-    if (enabled == m_enabled)
-        return;
-    m_enabled = enabled;
-    save();
-    emit settingsChanged();
-}
-
-void Notifier::setSound(const QString &sound)
-{
-    if (sound == m_sound)
-        return;
-    m_sound = sound;
-    save();
-    emit settingsChanged();
-}
-
-void Notifier::setMuted(const QString &thread, bool muted)
-{
-    if (muted == m_muted.contains(thread))
-        return;
-    if (muted)
-        m_muted.append(thread);
-    else
-        m_muted.removeAll(thread);
-    save();
-    emit settingsChanged();
-}
-
-void Notifier::preview(const QString &path)
-{
-    if (!path.isEmpty() && path != kDefaultSound)
-        playFile(path);
 }
 
 void Notifier::playFile(const QString &path)
@@ -175,6 +108,54 @@ void Notifier::playFile(const QString &path)
     m_releasePlayer.start();
 }
 
+void Notifier::save() const
+{
+    QSettings settings;
+    settings.setValue(kEnabledKey, m_enabled);
+    settings.setValue(kSoundKey, m_sound);
+    settings.setValue(kSoundWhenOpenKey, m_soundWhenOpen);
+    settings.setValue(kMutedKey, m_muted);
+}
+
+void Notifier::setEnabled(bool enabled)
+{
+    if (enabled == m_enabled)
+        return;
+    m_enabled = enabled;
+    save();
+    emit settingsChanged();
+}
+
+void Notifier::setSound(bool sound)
+{
+    if (sound == m_sound)
+        return;
+    m_sound = sound;
+    save();
+    emit settingsChanged();
+}
+
+void Notifier::setSoundWhenOpen(bool sound)
+{
+    if (sound == m_soundWhenOpen)
+        return;
+    m_soundWhenOpen = sound;
+    save();
+    emit settingsChanged();
+}
+
+void Notifier::setMuted(const QString &thread, bool muted)
+{
+    if (muted == m_muted.contains(thread))
+        return;
+    if (muted)
+        m_muted.append(thread);
+    else
+        m_muted.removeAll(thread);
+    save();
+    emit settingsChanged();
+}
+
 void Notifier::notify(const QString &thread, const QString &title, const QString &sender,
                       const QString &text)
 {
@@ -186,12 +167,9 @@ void Notifier::notify(const QString &thread, const QString &title, const QString
         body = sender + QStringLiteral(": ") + body;
     const QString summary = title.isEmpty()
             ? QCoreApplication::translate("Notifier", "New message") : title;
-
-    // The app plays the sound itself: Lomiri plays no notification sound for
-    // the app in front, and the app only receives messages while in front.
-    const QString sound = m_sound == kDefaultSound ? systemSound() : m_sound;
-    if (!sound.isEmpty())
-        playFile(sound);
+    // Postal drops notifications of the app in front, sound included.
+    if (m_sound && m_soundWhenOpen && qApp->applicationState() == Qt::ApplicationActive)
+        playFile(systemSound());
     post(summary, body);
 }
 
@@ -211,7 +189,9 @@ void Notifier::post(const QString &title, const QString &body) const
                            {QStringLiteral("popup"), true},
                            {QStringLiteral("persist"), true}};
     const QJsonObject notification{{QStringLiteral("card"), card},
-                                   {QStringLiteral("sound"), false},
+                                   // Postal plays the phone's message sound,
+                                   // except in silent mode.
+                                   {QStringLiteral("sound"), m_sound},
                                    {QStringLiteral("vibrate"), true}};
     const QJsonObject message{{QStringLiteral("notification"), notification}};
 

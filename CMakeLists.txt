@@ -23,7 +23,7 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(GSTREAMER REQUIRED IMPORTED_TARGET gstreamer-1.0)
 # PulseAudio: earpiece / loudspeaker during calls (src/callaudio.cpp).
 pkg_check_modules(PULSE REQUIRED IMPORTED_TARGET libpulse)
-# GSettings: the system message sound and silent mode (src/notifier.cpp).
+# GSettings: the phone's message sound (src/notifier.cpp).
 pkg_check_modules(GIO REQUIRED IMPORTED_TARGET gio-2.0)
 
 # ---------------------------------------------------------------------------

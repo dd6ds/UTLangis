@@ -89,8 +89,9 @@ Names, numbers, messages and pictures in the screenshots are invented.
   are joined: automatically if they have the same name, or with ⇄ in the
   chat
 - Conversation list with unread counts, notifications while the app runs:
-  sound selectable (phone default, silent, any of the phone's notification
-  sounds), off for all chats or muted per chat (🔔/🔕 in the chat)
+  the phone's message sound or none (silent in silent mode; while the app
+  is open optionally its own sound, which cannot know silent mode), off for
+  all chats or muted per chat (🔔/🔕 in the chat)
 - Light/dark appearance
 - English, German, French, Spanish and Italian; follows the phone's language
   or a language chosen in the settings
@@ -347,10 +348,12 @@ python3 i18n/translate.py   # fills all languages; lists any text still missing
   UT Tweak Tool). Signal has no push service for Ubuntu Touch. Calls only
   ring while the app is open; during a call the screen is kept on so the
   call does not break off.
-- **Notification sounds:** Lomiri plays no notification sound for the app in
-  front, so UT Langis plays the message sound itself: the phone's message
-  sound (`com.lomiri.touch.sound`, nothing in silent mode) or the one chosen
-  in the settings.
+- **Notification sounds:** Lomiri's notification service (Postal) plays
+  the phone's message sound and leaves it out in silent mode, but it drops
+  notifications of the app in front. Apps cannot read silent mode (AppArmor
+  denies access to AccountsService and the sound indicator), so while UT
+  Langis is open it plays the phone's message sound itself - in silent mode
+  too, unless "Sound also while UT Langis is open" is turned off.
 - **Calls and audio:** the call is routed by switching the port of
   PulseAudio's default sink (Halium's droid sink: `output-earpiece` /
   `output-speaker`); the previous port is restored afterwards, or at the
