@@ -46,6 +46,7 @@ Page {
             width: threadList.width
             app: page.app
             onClicked: page.app.openChat(thread)
+            onPressAndHold: deleteDialog.openFor(thread, shownTitle)
         }
     }
 
@@ -85,6 +86,11 @@ Page {
             }
         }
         onClicked: newChatDialog.open()
+    }
+
+    DeleteChatDialog {
+        id: deleteDialog
+        app: page.app
     }
 
     NewChatDialog {

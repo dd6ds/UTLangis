@@ -113,6 +113,22 @@ pub fn keep_sent(dir: &Path, ts: u64, copies: &[(String, Vec<u8>)]) -> Vec<Store
         .collect()
 }
 
+/// Removes the stored attachments of the messages sent at `stamps`.
+pub fn remove_messages(dir: &Path, stamps: &std::collections::HashSet<u64>) {
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        let ts = name.split('_').next().and_then(|ts| ts.parse::<u64>().ok());
+        if ts.is_some_and(|ts| stamps.contains(&ts)) {
+            if let Err(error) = std::fs::remove_file(entry.path()) {
+                tracing::warn!(%error, "could not remove attachment");
+            }
+        }
+    }
+}
+
 /// Removes the stored attachments of the message sent at `ts`.
 pub fn remove(dir: &Path, ts: u64) {
     let prefix = format!("{ts}_");

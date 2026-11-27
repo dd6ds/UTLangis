@@ -115,6 +115,23 @@ impl ThreadIndex {
         self.save();
     }
 
+    /// Removes the chat `key` and the chats joined into it; returns their
+    /// keys.
+    pub fn remove(&mut self, key: &str) -> Vec<String> {
+        let mut keys: Vec<String> = self
+            .threads
+            .iter()
+            .filter(|(_, t)| t.merged_into.as_deref() == Some(key))
+            .map(|(k, _)| k.clone())
+            .collect();
+        keys.push(key.to_owned());
+        for chat in &keys {
+            self.threads.remove(chat);
+        }
+        self.save();
+        keys
+    }
+
     /// Continues the chat `from` (a PNI thread) in `to` (the ACI thread of
     /// the same person): the list shows one chat with the user's name for
     /// it, the latest message and all unread messages.

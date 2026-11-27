@@ -353,7 +353,7 @@
         <translation>Buscar</translation>
     </message>
     <message>
-        <location line="+30" />
+        <location line="+31" />
         <source>No chats yet. Tap ✎ to start one.</source>
         <translation>Aún no hay chats. Toca ✎ para empezar uno.</translation>
     </message>
@@ -363,7 +363,7 @@
         <translation>Nuevo chat</translation>
     </message>
     <message>
-        <location line="-38" />
+        <location line="-39" />
         <source>Settings</source>
         <translation>Ajustes</translation>
     </message>
@@ -408,6 +408,29 @@
         <location line="+6" />
         <source>Done</source>
         <translation>Listo</translation>
+    </message>
+</context>
+<context>
+    <name>DeleteChatDialog</name>
+    <message>
+        <location filename="../qml/DeleteChatDialog.qml" line="+22" />
+        <source>Delete chat</source>
+        <translation>Eliminar chat</translation>
+    </message>
+    <message>
+        <location line="+9" />
+        <source>Delete the chat with %1? All its messages, photos and files are deleted on this phone. The other people keep theirs.</source>
+        <translation>¿Eliminar el chat con %1? Todos sus mensajes, fotos y archivos se eliminan de este teléfono. Las demás personas conservan los suyos.</translation>
+    </message>
+    <message>
+        <location line="+11" />
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <location line="+5" />
+        <source>Delete</source>
+        <translation>Eliminar</translation>
     </message>
 </context>
 <context>
@@ -1017,7 +1040,7 @@
 <context>
     <name>SignalClient</name>
     <message>
-        <location filename="../src/signalclient.cpp" line="+361" />
+        <location filename="../src/signalclient.cpp" line="+369" />
         <source>📞 Incoming video call</source>
         <translation>📞 Videollamada entrante</translation>
     </message>

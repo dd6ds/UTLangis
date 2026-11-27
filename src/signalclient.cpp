@@ -111,6 +111,14 @@ void SignalClient::closeThread()
     emit currentThreadChanged();
 }
 
+void SignalClient::deleteChat(const QString &thread)
+{
+    if (thread == m_currentThread)
+        closeThread();
+    command({{QStringLiteral("cmd"), QStringLiteral("deleteChat")},
+             {QStringLiteral("thread"), thread}});
+}
+
 void SignalClient::search(const QString &query)
 {
     command({{QStringLiteral("cmd"), QStringLiteral("search")},

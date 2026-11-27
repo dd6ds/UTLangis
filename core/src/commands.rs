@@ -13,6 +13,7 @@ use serde::Deserialize;
 use serde_json::{json, Value};
 
 use crate::calls;
+use crate::chat_delete;
 use crate::callsignal;
 use crate::devices;
 use crate::history;
@@ -47,6 +48,10 @@ pub enum Command {
     },
     Threads,
     History {
+        thread: String,
+    },
+    /// Deletes a whole chat on this phone.
+    DeleteChat {
         thread: String,
     },
     /// Messages of all chats containing `query`.
@@ -177,6 +182,9 @@ pub async fn run(manager: &mut SignalManager, shared: &Shared, command: Command)
         Command::SetProfile { name } => set_profile(manager, shared, name).await,
         Command::History { thread } => history::history(manager, shared, &thread).await,
         Command::Search { query } => search::search(manager, shared, &query).await,
+        Command::DeleteChat { thread } => {
+            chat_delete::delete_chat(manager, shared, &thread).await
+        }
         Command::Send { thread, text, attachments, voice, quote } => {
             messaging::send(manager, shared, &thread, text, &attachments, voice, quote).await
         }

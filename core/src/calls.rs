@@ -111,6 +111,15 @@ impl Calls {
         self.log.iter().filter(|entry| entry.thread == thread).map(row).collect()
     }
 
+    /// The chat was deleted: its calls go too.
+    pub fn remove_thread(&mut self, thread: &str) {
+        let before = self.log.len();
+        self.log.retain(|entry| entry.thread != thread);
+        if self.log.len() != before {
+            self.save();
+        }
+    }
+
     /// A chat was merged into another (phone number identity → account).
     pub fn rename_thread(&mut self, from: &str, to: &str) {
         let mut changed = false;

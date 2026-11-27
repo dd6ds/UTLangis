@@ -64,6 +64,9 @@ public:
     // Looks for `query` in the messages of all chats; answered by
     // searchResults.
     Q_INVOKABLE void search(const QString &query);
+    // Deletes the chat `thread` with all its messages and files on this
+    // phone.
+    Q_INVOKABLE void deleteChat(const QString &thread);
     // quote: {ts, author, text, name} of the message this one replies to, or
     // an empty map.
     Q_INVOKABLE void sendMessage(const QString &text, const QStringList &attachmentUrls,

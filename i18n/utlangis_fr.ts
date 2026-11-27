@@ -353,7 +353,7 @@
         <translation>Rechercher</translation>
     </message>
     <message>
-        <location line="+30" />
+        <location line="+31" />
         <source>No chats yet. Tap ✎ to start one.</source>
         <translation>Aucune conversation pour l’instant. Touchez ✎ pour en commencer une.</translation>
     </message>
@@ -363,7 +363,7 @@
         <translation>Nouvelle conversation</translation>
     </message>
     <message>
-        <location line="-38" />
+        <location line="-39" />
         <source>Settings</source>
         <translation>Paramètres</translation>
     </message>
@@ -408,6 +408,29 @@
         <location line="+6" />
         <source>Done</source>
         <translation>Terminé</translation>
+    </message>
+</context>
+<context>
+    <name>DeleteChatDialog</name>
+    <message>
+        <location filename="../qml/DeleteChatDialog.qml" line="+22" />
+        <source>Delete chat</source>
+        <translation>Supprimer la conversation</translation>
+    </message>
+    <message>
+        <location line="+9" />
+        <source>Delete the chat with %1? All its messages, photos and files are deleted on this phone. The other people keep theirs.</source>
+        <translation>Supprimer la conversation avec %1 ? Tous ses messages, photos et fichiers sont supprimés de ce téléphone. Les autres personnes gardent les leurs.</translation>
+    </message>
+    <message>
+        <location line="+11" />
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <location line="+5" />
+        <source>Delete</source>
+        <translation>Supprimer</translation>
     </message>
 </context>
 <context>
@@ -1017,7 +1040,7 @@
 <context>
     <name>SignalClient</name>
     <message>
-        <location filename="../src/signalclient.cpp" line="+361" />
+        <location filename="../src/signalclient.cpp" line="+369" />
         <source>📞 Incoming video call</source>
         <translation>📞 Appel vidéo entrant</translation>
     </message>

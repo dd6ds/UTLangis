@@ -38,6 +38,7 @@
     <file>qml/ChatCameraPage.qml</file>
     <file>qml/ForwardDialog.qml</file>
     <file>qml/SearchPage.qml</file>
+    <file>qml/DeleteChatDialog.qml</file>
     <file>qml/ImportPicker.qml</file>
     <file>qml/SettingsPage.qml</file>
     <file>qml/LinkedDevicesPage.qml</file>

@@ -38,6 +38,7 @@
 //! worker.rs, events.rs and devices.rs.
 
 mod calls;
+mod chat_delete;
 mod callsignal;
 mod commands;
 mod convert;
