@@ -239,6 +239,9 @@ ApplicationWindow {
             return qsTr("This number does not use Signal.")
         case "notLinkCode":
             return qsTr("This QR code is not a Signal code for linking a device.")
+        case "sessionReset":
+            return qsTr("The encryption with %1 was renewed. Messages of the last few "
+                        + "minutes may not have arrived; please send them again.").arg(message)
         default:
             return message
         }

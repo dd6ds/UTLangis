@@ -1168,7 +1168,12 @@
         <translation>Dieser QR-Code ist kein Signal-Code zum Koppeln eines Geräts.</translation>
     </message>
     <message>
-        <location line="+17" />
+        <location line="+2" />
+        <source>The encryption with %1 was renewed. Messages of the last few minutes may not have arrived; please send them again.</source>
+        <translation>Die Verschlüsselung mit %1 wurde erneuert. Nachrichten der letzten Minuten sind eventuell nicht angekommen; bitte sende sie noch einmal.</translation>
+    </message>
+    <message>
+        <location line="+18" />
         <source>Profile name saved</source>
         <translation>Profilname gespeichert</translation>
     </message>

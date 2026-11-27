@@ -15,6 +15,7 @@ use crate::calls;
 use crate::commands;
 use crate::convert;
 use crate::merge;
+use crate::sessions::{self, SessionResets};
 use crate::receipts;
 use crate::events::{message_json, State};
 use crate::files;
@@ -34,6 +35,7 @@ pub async fn receive_loop(mut manager: SignalManager, shared: Rc<Shared>) {
     let phone = manager.registration_data().phone_number.to_string();
     merge::merge_duplicates(&mut manager, &shared).await;
     let mut retry = FIRST_RETRY;
+    let mut resets = SessionResets::default();
     loop {
         match manager.receive_messages().await {
             Ok(messages) => {
@@ -48,10 +50,10 @@ pub async fn receive_loop(mut manager: SignalManager, shared: Rc<Shared>) {
                             on_content(&mut manager, &shared, &content, &own).await
                         }
                         Received::Contacts => {}
-                        Received::DecryptionError(sender) => tracing::warn!(
-                            sender = sender.service_id_string(),
-                            "could not decrypt a message"
-                        ),
+                        Received::DecryptionError(sender) => {
+                            tracing::warn!("a message could not be decrypted");
+                            sessions::reset(&mut manager, &shared, &mut resets, sender).await
+                        }
                     }
                 }
             }

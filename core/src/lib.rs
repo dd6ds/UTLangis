@@ -53,6 +53,7 @@ mod qr;
 mod receipts;
 mod receiver;
 mod search;
+mod sessions;
 mod threads;
 mod titles;
 mod worker;
